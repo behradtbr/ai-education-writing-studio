@@ -1,0 +1,22 @@
+{
+  "kind": "Initial article",
+  "slug": "how-rag-works",
+  "title": "How RAG Works\u2014and Why Finding a Source Is Only Half the Job",
+  "description": "Learn how RAG works, from document chunking and embeddings to retrieval, reranking, citations, and the limits of grounded AI answers.",
+  "primary_keywords": [
+    "Retrieval-Augmented Generation (RAG)",
+    "How RAG Works"
+  ],
+  "secondary_keywords": [
+    "Large Language Models (LLMs)",
+    "Vector Databases",
+    "Embeddings",
+    "Semantic Search",
+    "Document Chunking",
+    "Reranking",
+    "Context Retrieval",
+    "LLM Hallucinations",
+    "AI Agents"
+  ],
+  "keyword_status": "Client supplied and approved 2026-11-14"
+}

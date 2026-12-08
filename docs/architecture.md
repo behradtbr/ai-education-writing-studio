@@ -1,0 +1,19 @@
+# Architecture
+
+Classification: editorial content production with a small static delivery toolchain. The brief requests writing, not an AI writing application. Markdown articles and JSON SEO sidecars are the editable source of truth. Python builds escaped metadata, semantic HTML and DOCX exports; validation checks measurable editorial constraints. No database, authentication, backend or network calls are needed to read the preview.
+
+Research uses public primary sources. RAG is an article subject, not an application requirement. Qwen generation, Gemma/DeepEval scoring, vLLM serving, agents and graphs would introduce infrastructure without satisfying additional client requirements. No local AI service is configured or claimed; compatibility and GPU benchmarks therefore do not apply. Articles are composed in this session; no claim of local Qwen execution is made.
+
+Preview design: quiet editorial layout, warm paper background, ink text, restrained rust accent, serif reading face and system sans-serif labels. Narrow text measure, generous line spacing, visible underlined links, keyboard skip link, semantic landmarks, persistent table of contents on wide screens, single column on mobile. No external fonts, analytics or client documents sent to model endpoints.
+
+Build dependencies are pinned; editable sources generate portable Word files and a local preview. Generated output is never an independent content source. No hosting or publishing service is necessary for local artifact generation.
+
+# Authorized extension: reference writing studio
+
+The 2026-11-14 user request expands the same project beyond its original writing-only scope. `studio/app.py` serves a Persian RTL application, typed API and SQLite persistence. `studio/core.py` validates reference/brief inputs, preserves original references as editorial drafts, splits paragraphs and ranks passages with BM25-style lexical scoring and explicit Persian/English topic aliases. This is a small, inspectable RAG baseline; no embedding service/vector database is necessary for three initial documents. Add manual reference text for additional domains. Domain is an instruction/metadata field; selection and topical token matching control retrieval, not a hard-coded domain classifier.
+
+Reference data cannot set system instructions. Generation prompts separate rules and data; outputs must use known source IDs and may not introduce raw external links. These are boundaries and structural checks, not proof of semantic faithfulness or immunity to prompt injection. Selected evidence and its hash are snapshotted with the draft. News excludes undated/old references (>30 days) and all seed editorial drafts. No URLs are fetched by the server, removing an SSRF ingestion surface. Dates use Asia/Tehran for freshness checks.
+
+A bounded in-process async task calls a configurable OpenAI-compatible server via SSE. One local job is allowed, total generation timeout 310 seconds; partial progress is polled and cancellation closes inference stream. Completed drafts persist; interrupted jobs become explicitly failed on app startup. This is single-process workspace coordination, not a durable queue or multi-tenant service. Initialization and interrupted-job recovery are separate so opening the database for evaluation does not mutate active job state.
+
+Designated cached Qwen runs through an actually tested Transformers NF4 fallback (`scripts/serve_model.py`). vLLM was absent, and existing CUDA/Transformers/BitsAndBytes dependencies made a compatible single-user path available without replacing the designated model or downloading weights. vLLM remains the preferred future concurrent serving option and its OpenAI-compatible adapter is supported, but no vLLM deployment is claimed. Models and private reference text stay on loopback by default. Public identity, tenant isolation and hosting are separate future scope.

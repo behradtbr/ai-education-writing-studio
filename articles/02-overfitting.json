@@ -1,0 +1,16 @@
+{
+  "kind": "Sample 01",
+  "slug": "overfitting-machine-learning-deep-learning",
+  "title": "Overfitting in Machine Learning and Deep Learning: When Practice Stops Helping",
+  "description": "Understand overfitting in machine learning and deep learning, distinguish leakage from drift, and use validation and regularization wisely.",
+  "primary_keywords": [
+    "overfitting in machine learning"
+  ],
+  "secondary_keywords": [
+    "deep learning",
+    "regularization",
+    "validation",
+    "data leakage"
+  ],
+  "keyword_status": "Proposed sample keywords; client approved topic and approach"
+}

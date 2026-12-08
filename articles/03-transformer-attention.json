@@ -1,0 +1,17 @@
+{
+  "kind": "Sample 02",
+  "slug": "transformer-attention-mechanism",
+  "title": "The Transformer Attention Mechanism: From Token Relationships to Architecture",
+  "description": "Understand transformer attention through queries, keys, values, a worked example, and the encoder, decoder, caching, and efficiency choices.",
+  "primary_keywords": [
+    "transformer attention mechanism"
+  ],
+  "secondary_keywords": [
+    "transformer architecture",
+    "self-attention",
+    "queries",
+    "keys",
+    "values"
+  ],
+  "keyword_status": "Proposed sample keywords; client approved topic and approach"
+}

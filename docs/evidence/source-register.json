@@ -1,0 +1,211 @@
+[
+  {
+    "article": "01-how-rag-works",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "author": "Lewis et al.",
+    "publication": "2020; revision 2021",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Combines parametric and non-parametric memory; original trained architecture distinguished from application pattern.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "01-how-rag-works",
+    "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+    "title": "Introducing Contextual Retrieval",
+    "author": "Anthropic",
+    "publication": "2024-09-19",
+    "inspection_scope": "Engineering article",
+    "supported_claim": "Context is added to chunks before indexing; no numerical gain generalized.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "01-how-rag-works",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "author": "Liu et al.",
+    "publication": "2023",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Position-sensitive performance in evaluated models/tasks; not universalized to all later models.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "01-how-rag-works",
+    "url": "https://arxiv.org/abs/2510.11956",
+    "title": "Investigating Retrieval-Augmented Generation Systems on Unanswerable, Uncheatable, Realistic, Multi-hop Queries",
+    "author": "Liu et al.",
+    "publication": "2025; revision 2026-01-14",
+    "inspection_scope": "Abstract and revision metadata",
+    "supported_claim": "Recent evaluation work addresses missing information and multi-hop questions; no performance extrapolation.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "01-how-rag-works",
+    "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/retrieval-augmented-generation",
+    "title": "Enhance AI responses by using Retrieval Augmented Generation",
+    "author": "Microsoft",
+    "publication": "Living documentation, accessed 2026-11-14",
+    "inspection_scope": "Overview and pipeline sections",
+    "supported_claim": "Documented enterprise retrieval and generation use case; no unsupported connector or performance promises.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+    "title": "Overfitting",
+    "author": "Google for Developers",
+    "publication": "Living documentation, accessed 2026-11-14",
+    "inspection_scope": "Lesson",
+    "supported_claim": "Generalization distinction and diverging learning curves.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "title": "Cross-validation: evaluating estimator performance",
+    "author": "scikit-learn",
+    "publication": "Living documentation, accessed 2026-11-14",
+    "inspection_scope": "Cross-validation guidance",
+    "supported_claim": "Train/validation/test roles, grouped and ordered data; no universal random split.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "title": "Common pitfalls and recommended practices",
+    "author": "scikit-learn",
+    "publication": "Living documentation, accessed 2026-11-14",
+    "inspection_scope": "Leakage and feature selection sections",
+    "supported_claim": "Fit learned preprocessing on training data; pipeline boundary.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://arxiv.org/abs/2207.07048",
+    "title": "Leakage and the Reproducibility Crisis in ML-based Science",
+    "author": "Kapoor and Narayanan",
+    "publication": "2022 preprint; published 2023",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Actual scientific reproducibility application, not a hypothetical support deployment.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
+    "title": "Overfitting: L2 regularization",
+    "author": "Google for Developers",
+    "publication": "Living documentation, accessed 2026-11-14",
+    "inspection_scope": "Lesson",
+    "supported_claim": "Penalty tradeoff and regularization strength.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "author": "Srivastava et al.",
+    "publication": "2014",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Random omission during training and co-adaptation motivation; no universal improvement claim.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "02-overfitting",
+    "url": "https://arxiv.org/abs/2606.11267",
+    "title": "A prior-free blind detection of information leakage from model predictions",
+    "author": "Laurence A. Jacobs",
+    "publication": "2026-06-09 preprint",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Prediction-based leakage diagnosis and limits; described as ongoing research.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "title": "Attention Is All You Need",
+    "author": "Vaswani et al.",
+    "publication": "2017; revision 2023",
+    "inspection_scope": "Full-text architecture sections",
+    "supported_claim": "Scaled dot-product attention, masking, encoder-decoder design and translation application.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://jalammar.github.io/illustrated-transformer/",
+    "title": "The Illustrated Transformer",
+    "author": "Jay Alammar",
+    "publication": "2018; living update",
+    "inspection_scope": "Author-created explanatory article",
+    "supported_claim": "Visual explanation of foundational architecture; not generalized to every later model.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "author": "Devlin et al.",
+    "publication": "2018; revision 2019",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Bidirectional representations and documented understanding tasks.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/2205.14135",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "author": "Dao et al.",
+    "publication": "2022",
+    "inspection_scope": "Abstract",
+    "supported_claim": "IO-aware exact attention and tiling; distinguished from sparse approximation.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/2305.13245",
+    "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "author": "Ainslie et al.",
+    "publication": "2023",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Shared key/value head design; no reproduced benchmark claim.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/2503.19786",
+    "title": "Gemma 3 Technical Report",
+    "author": "Gemma Team",
+    "publication": "2025-03-25",
+    "inspection_scope": "Full-text architecture and introduction",
+    "supported_claim": "Local/global layer interleaving; no universal model-size context claim.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  },
+  {
+    "article": "03-transformer-attention",
+    "url": "https://arxiv.org/abs/2502.09992",
+    "title": "Large Language Diffusion Models",
+    "author": "Nie et al.",
+    "publication": "2025; revision 2025-10-18",
+    "inspection_scope": "Abstract",
+    "supported_claim": "Transformer-based masked-token diffusion; not all Transformers generate autoregressively.",
+    "accessed": "2026-11-14",
+    "verification": "Source inspected through web tool; no independent reproduction of research experiments."
+  }
+]

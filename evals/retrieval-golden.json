@@ -1,0 +1,12 @@
+[
+ {"query":"How RAG works with retrieved evidence", "expected":"seed-01-how-rag-works"},
+ {"query":"RAG و بازیابی منابع", "expected":"seed-01-how-rag-works"},
+ {"query":"Why citations do not guarantee correct answers", "expected":"seed-01-how-rag-works"},
+ {"query":"Overfitting regularization validation leakage", "expected":"seed-02-overfitting"},
+ {"query":"بیش برازش و نشت اطلاعات", "expected":"seed-02-overfitting"},
+ {"query":"Transformer attention queries keys values", "expected":"seed-03-transformer-attention"},
+ {"query":"ترنسفورمر و مکانیزم توجه", "expected":"seed-03-transformer-attention"},
+ {"query":"FlashAttention grouped-query attention", "expected":"seed-03-transformer-attention"},
+ {"query":"volcanology tectonics eruption", "expected":null},
+ {"query":"آبیاری قطره‌ای باغ پسته", "expected":null}
+]

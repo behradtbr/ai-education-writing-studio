@@ -1,0 +1,15 @@
+# Model discovery and actual serving
+
+Discovery 2026-11-14: NVIDIA RTX 5090, 32,607 MiB VRAM, driver 580.126.09, CUDA compatibility 13.0; 188 GiB RAM. Default Python had torch 2.9.1, no vLLM or bitsandbytes. Existing `llm_new` Python 3.11 environment had torch 2.12.1+cu130, Transformers 5.20.2, accelerate 1.14.0, BitsAndBytes 0.49.2, FastAPI and uvicorn. No environment was silently upgraded to obtain a different model.
+
+Actual designated model cache: Qwen/Qwen3.6-27B, snapshot `8f33b98937c6031bb49e713dee3e8e185aafd26f`, 15 unquantized safetensor shards, config model_type qwen3_5 / Qwen3_5ForConditionalGeneration, bfloat16 text weights. No quantization_config was present in the source artifact. Another cached revision `6a9e13bd6fc8f0983b9b99948120bc37f49c13e9` also exists; it was not used. NF4 is applied at load time with double quantization and bfloat16 compute. `local_files_only=True`; no weights downloaded.
+
+Verified engine: Transformers AutoModelForImageTextToText, SDPA, device 0, BitsAndBytes NF4. Model loads in 7.512 seconds on the first recorded startup. Default app endpoint is configurable `STUDIO_MODEL_URL=http://127.0.0.1:8120/v1`; model ID is explicitly Qwen/Qwen3.6-27B. Fallback server accepts up to 8192 total input+output tokens and caps output at 5500; one generation at a time, 300-second generation stop. Stream finish reason and token counts are reported. A length-truncated response is rejected by the studio instead of silently stored as complete.
+
+vLLM investigation: official model card lists compatible vLLM serving; official BitsAndBytes documentation describes in-flight quantization. vLLM was not installed in inspected environments. Reused an existing compatible Transformers stack for this single-workspace edition rather than silently replacing model identity, installing a new CUDA serving stack or downloading another checkpoint. This is a documented serving exception, not evidence that Qwen is incompatible with vLLM. External vLLM adapter path is implemented but not live-tested.
+
+Official references inspected: https://huggingface.co/Qwen/Qwen3.6-27B and https://docs.vllm.ai/en/stable/features/quantization/bnb/ . No inference speed from third-party benchmarks is copied into project results.
+
+Ollama discovery: rag-deepeval-gemma3:4b-q4 exists, GGUF Q4_K_M, 3.9B, digest 3eb76c18cfa1ac221ea17af85f014f069d382259daba79c6f67d698f5f85c3e1. It is an Ollama tag, not a vLLM model path. Other Ollama Qwen variants were not used as replacements. Gemma/DeepEval evaluation is not executed in this delivery; generation assessment uses deterministic constraints, recorded output and agent source review. No judge score is asserted.
+
+Missing optimized causal-conv1d and flash-linear-attention packages trigger correct but slower reference PyTorch implementations. No unverified kernel, prefix caching, batching or graph optimization is claimed. Future throughput work should compare a compatible vLLM baseline on representative concurrency before public rollout.
