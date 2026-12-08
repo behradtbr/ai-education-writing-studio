@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Understand transformer attention through queries, keys, values, a worked example, and the encoder, decoder, caching, and efficiency choices.">
+<meta name="robots" content="noindex, nofollow"><title>The Transformer Attention Mechanism: From Token Relationships to Architecture | Fieldnotes</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">Fieldnotes <span>/ AI education</span></a><span class="edition">Editorial collection · November 2026</span><a class="brand" href="../">Studio demo</a></header>
+<div class="reading-layout"><aside><a href="index.html">← All articles</a><p class="eyebrow">On this page</p><nav aria-label="Article contents"><div class="toc">
+<ul>
+<li><a href="#the-transformer-attention-mechanism-from-token-relationships-to-architecture">The Transformer Attention Mechanism: From Token Relationships to Architecture</a><ul>
+<li><a href="#start-with-tokens-and-representations">Start with tokens and representations</a></li>
+<li><a href="#what-attention-computes">What attention computes</a><ul>
+<li><a href="#queries-keys-and-values">Queries, keys and values</a></li>
+<li><a href="#a-tiny-numerical-example">A tiny numerical example</a></li>
+</ul>
+</li>
+<li><a href="#why-use-more-than-one-head">Why use more than one head?</a></li>
+<li><a href="#attention-is-one-part-of-a-transformer-block">Attention is one part of a transformer block</a></li>
+<li><a href="#encoder-decoder-and-cross-attention">Encoder, decoder and cross-attention</a></li>
+<li><a href="#training-in-parallel-does-not-mean-generating-everything-at-once">Training in parallel does not mean generating everything at once</a></li>
+<li><a href="#why-attention-efficiency-is-an-active-design-problem">Why attention efficiency is an active design problem</a></li>
+<li><a href="#newer-architectures-still-require-careful-definitions">Newer architectures still require careful definitions</a></li>
+<li><a href="#how-to-read-the-next-model-diagram">How to read the next model diagram</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#author-note">Author note</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav></aside>
+<main id="main" tabindex="-1"><div class="article-meta">Sample 02 · 1,914 words · 9 min read</div>
+<article><h1 id="the-transformer-attention-mechanism-from-token-relationships-to-architecture">The Transformer Attention Mechanism: From Token Relationships to Architecture</h1>
+<p>Read the sentence “The engineer moved the battery because it was overheating.” What does “it” refer to? A reader uses relationships among words to interpret the sentence. An isolated dictionary definition of “it” is not enough.</p>
+<p>The transformer attention mechanism provides a computational way to combine information across positions in a sequence. The comparison with human reading is useful only up to a point: attention is learned numerical computation, not a demonstration of human understanding or a reliable explanation of everything the model does.</p>
+<p>To understand transformer architecture, we will follow a small, invented example from token representations through attention and then into the surrounding network. The arithmetic is illustrative. It is not extracted from a trained model and does not claim that a particular attention head represents grammar in this way.</p>
+<h2 id="start-with-tokens-and-representations">Start with tokens and representations</h2>
+<p>A tokenizer divides text into units called tokens. A token can be a word, part of a word or another text unit, depending on the tokenizer. The model maps token identifiers to vectors: lists of numbers that serve as learned representations.</p>
+<p>For teaching purposes, imagine that “engineer,” “battery” and “overheating” each have one vector. Actual tokenization might split them differently. That distinction matters when comparing the length of a document with a model's token budget.</p>
+<p>The model also needs information about position. Otherwise, a computation that only compares an unordered collection of token representations would not adequately distinguish different word orders. Positional methods supply sequence information; specific architectures use different methods.</p>
+<p>A vector is not a human-readable definition. You cannot usually point at one coordinate and label it “battery knowledge.” The useful behavior emerges from learned transformations and their interaction across layers.</p>
+<h2 id="what-attention-computes">What attention computes</h2>
+<h3 id="queries-keys-and-values">Queries, keys and values</h3>
+<p>In a standard attention head, learned projections produce three representations. A query describes what a position will compare against other positions. Keys provide the representations it compares with. Values contain information to be combined after those comparisons.</p>
+<p>These are mathematical roles, not literal questions, file labels or database records. All three are derived through learned operations. In self-attention, they originate from the same sequence of input representations, though their projection weights differ.</p>
+<p>The comparison produces scores. Scaled dot-product attention divides query-key dot products by the square root of the key dimension, applies any required mask, and uses softmax to turn the scores into weights. The output is a weighted sum of the value vectors.</p>
+<p>The <a href="https://arxiv.org/abs/1706.03762">original Transformer paper</a> introduces this attention formulation and the encoder-decoder architecture built around it. The equation is often written as <code>Attention(Q, K, V) = softmax(QKᵀ / √d_k + M)V</code>, where <code>M</code> represents an additive mask when needed. The symbols summarize the information flow; you do not need to multiply large matrices by hand to understand the design.</p>
+<h3 id="a-tiny-numerical-example">A tiny numerical example</h3>
+<p>Suppose an illustrative query has scaled scores of 2, 1 and 0 for three available positions. Softmax exponentiates the scores and normalizes them. Their approximate weights become 0.665241, 0.244728 and 0.090031. The weights sum to one, allowing for rounding.</p>
+<p>If the three value vectors are <code>[1, 0]</code>, <code>[0, 2]</code> and <code>[1, 1]</code>, the weighted result is approximately <code>[0.755272, 0.579487]</code>. The first coordinate is <code>0.665241 × 1 + 0.244728 × 0 + 0.090031 × 1</code>. The second is <code>0.665241 × 0 + 0.244728 × 2 + 0.090031 × 1</code>.</p>
+<p>Notice what the computation does. It blends information rather than necessarily selecting a single winning token. A larger weight increases a value's contribution, but the value and all the later transformations still affect the final result.</p>
+<p>You can change the example yourself. If all three scores are equal, the weights become equal and the result is the average of the value vectors. If a mask excludes a position, that position contributes no weight. Those changes help distinguish the comparison rule from the information being combined.</p>
+<h2 id="why-use-more-than-one-head">Why use more than one head?</h2>
+<p>Multi-head attention performs several attention computations with different learned projections. Their outputs are combined and projected again. This lets a layer form more than one pattern of interaction among positions.</p>
+<p>In our sentence, it is tempting to imagine one head tracking pronouns and another tracking objects. That can be a teaching story, but it should not be presented as a guaranteed division of labor. Heads are learned, can overlap in function and can behave differently depending on the input.</p>
+<p>For a visual walkthrough of the original architecture, Jay Alammar's <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a> remains a useful author-created explanation. Its diagrams can help readers separate the attention heads from the full network. They describe a particular foundational design rather than every subsequent model.</p>
+<p>Think of heads as different learned views of relationships. Multiple views can be useful without each having a neat label. Looking at a single attention map therefore provides limited evidence about why the complete network produced a particular word.</p>
+<h2 id="attention-is-one-part-of-a-transformer-block">Attention is one part of a transformer block</h2>
+<p>A transformer does more than mix tokens. A typical block includes attention and a feed-forward subnetwork, together with residual connections and normalization. Precise order, activation choices and other details vary by architecture.</p>
+<p>The feed-forward subnetwork transforms the representation at each position. Residual connections add a sublayer's input back into its output, allowing information to travel through a stack of transformations. Normalization helps control numerical behavior during training.</p>
+<p>A useful diagram in words is: token representations enter a block, attention mixes information across allowed positions, a feed-forward computation transforms each position, and residual and normalization operations support the process. Stacking blocks repeatedly updates the representations.</p>
+<p>For our overheating sentence, one layer's output becomes another layer's input. Later attention operates on representations that already contain information mixed earlier. This is why the complete model cannot be reduced to one initial token-similarity table.</p>
+<p>When reading a model diagram, trace the arrows and ask what each operation changes. Does it combine positions, transform features, preserve an earlier representation or produce output scores? That approach is more useful than memorizing component names without their roles.</p>
+<h2 id="encoder-decoder-and-cross-attention">Encoder, decoder and cross-attention</h2>
+<p>An encoder-style model generally allows positions to use both left and right context, subject to the architecture's masks. <a href="https://arxiv.org/abs/1810.04805">BERT</a> is a concrete research example of bidirectional Transformer representations used for language-understanding tasks. Its pretraining and task setup differ from a decoder that generates text one token at a time.</p>
+<p>An autoregressive decoder predicts a next token using the available prefix. A causal mask prevents each training position from seeing future tokens. Without that restriction, training could provide information unavailable at generation time.</p>
+<p>In an encoder-decoder system, the encoder represents an input sequence and the decoder generates an output sequence. Cross-attention lets decoder queries attend to keys and values derived from encoder representations. This differs from decoder self-attention, whose inputs come from the decoder sequence itself.</p>
+<p>The original Transformer demonstrated machine translation, making translation a documented application rather than an analogy. A source sentence and its translated output illustrate why a model might need both attention within a sequence and attention across two sequences.</p>
+<p>For an intermediate reader, the practical distinction is information access. Which positions can inspect which other positions, and where did their representations originate? Those questions often clarify an architecture faster than the word “transformer” alone.</p>
+<h2 id="training-in-parallel-does-not-mean-generating-everything-at-once">Training in parallel does not mean generating everything at once</h2>
+<p>During teacher-forced training of a causal language model, the known training sequence allows many position computations to be evaluated in parallel while a mask preserves the prediction boundary. At generation time, an autoregressive model typically chooses one token, appends it and repeats.</p>
+<p>These are different execution settings. Saying that transformers process tokens in parallel does not mean that an autoregressive chatbot emits every dependent output token simultaneously. Hardware parallelism inside a step and dependency between output steps can both be present.</p>
+<p>A key-value cache stores representations from prior positions during decoding so the model does not recompute all of them at each step. The new query still has to use the relevant cached information. Cache memory and attention work can become important as the prefix and number of active requests grow.</p>
+<p>For example, two requests with equal output length can have different resource needs if one begins with a much longer document. Counting generated words alone would hide that difference. Context length, batch composition and the actual attention implementation all matter.</p>
+<h2 id="why-attention-efficiency-is-an-active-design-problem">Why attention efficiency is an active design problem</h2>
+<p>Full self-attention compares pairs of positions. Doubling the sequence length gives roughly four times as many position pairs, assuming the same full-attention pattern. That simple scaling relationship explains why long sequences need careful engineering. It does not describe every cost of an entire model.</p>
+<p><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> improves how exact attention is computed by accounting for data movement through GPU memory. Its central distinction is implementation efficiency, rather than simply declaring most token relationships irrelevant. Exact attention can be computed without storing the complete attention matrix in high-bandwidth memory.</p>
+<p><a href="https://arxiv.org/abs/2305.13245">Grouped-query attention</a> changes the sharing of keys and values among query heads. It offers an architectural approach to reducing decoding costs compared with conventional multi-head attention. It addresses a different design choice from how a kernel moves data.</p>
+<p>A team evaluating these approaches should compare compatible implementations on its actual workload. A result measured with one sequence length, GPU and batch size is not an automatic prediction for another. Quality, memory usage and latency need separate evidence.</p>
+<h2 id="newer-architectures-still-require-careful-definitions">Newer architectures still require careful definitions</h2>
+<p>The <a href="https://arxiv.org/abs/2503.19786">Gemma 3 technical report</a>, published in 2025, describes a model family using local and global attention. Local attention restricts the positions a layer considers; global attention permits broader interactions. This is a concrete contemporary example of varying the attention pattern to manage long-context computation.</p>
+<p>It does not follow that all transformer layers use the same mask or that a larger advertised context guarantees equally reliable use of every input position. Architecture, training and evaluation must be considered together.</p>
+<p>Generation strategy is another separate dimension. The 2025 <a href="https://arxiv.org/abs/2502.09992">LLaDA paper</a> explores language generation through diffusion with a Transformer predicting masked tokens. That example shows why the terms “transformer” and “autoregressive next-token decoder” are related but not interchangeable.</p>
+<p>When a model announcement claims a new architecture, separate three questions: how are positions connected, what objective trained the model, and how does generation run? A change to one does not necessarily imply a change to all three.</p>
+<h2 id="how-to-read-the-next-model-diagram">How to read the next model diagram</h2>
+<p>Begin by locating the sequence representation and positional method. Then identify self-attention, cross-attention if present, and the mask. Trace where queries, keys and values come from. Check whether key-value heads are shared and whether attention is local or global.</p>
+<p>Next, inspect the surrounding block. Find the feed-forward network, normalization and residual paths. Finally, identify the output objective and decoding procedure. This turns a busy diagram into a set of answerable questions.</p>
+<p>Try the process on the overheating sentence. Ask which positions the representation for “it” can use. In a bidirectional encoder, both sides may be available. In a causal decoder predicting at an earlier position, words that have not yet appeared cannot help. The same sentence supports different computations under different masks.</p>
+<h2 id="summary">Summary</h2>
+<p>Attention compares queries with keys and uses the resulting weights to combine values. Multiple heads provide different learned views; transformer blocks add transformations, residual paths and normalization around that mixing operation.</p>
+<p>Understanding the full architecture requires tracking information access, training and generation separately. With those distinctions clear, newer designs such as grouped-query or local attention become specific engineering choices you can reason about, rather than a collection of unexplained names.</p>
+<h2 id="author-note">Author note</h2>
+<p>Prepared as a new AI-assisted sample. Research used foundational papers, first-author educational material and 2025 architecture reports. The attention arithmetic and reading examples were created for this article, not copied from a model visualization. No benchmark, local model run, human technical sign-off or Copyscape check is claimed.</p></article><section class="editorial-note" aria-label="Editorial details"><h2>Editorial details</h2>
+<p><strong>Suggested slug:</strong> transformer-attention-mechanism</p><p><strong>Meta description:</strong> Understand transformer attention through queries, keys, values, a worked example, and the encoder, decoder, caching, and efficiency choices.</p>
+<p><strong>Primary keywords:</strong> transformer attention mechanism</p>
+<p><strong>Secondary keywords:</strong> transformer architecture, self-attention, queries, keys, values</p>
+<p>Draft for review. Copyscape verification is pending.</p><div class="downloads"><a href="../exports/transformer-attention-mechanism.docx" download>Download Word</a> <a href="../exports/transformer-attention-mechanism.txt" download>Article text</a></div></section></main></div>
+<footer>Original AI-assisted drafts · Publication approval and Copyscape verification pending</footer>
+</body></html>
